@@ -1,205 +1,614 @@
-<!doctype html>
-<html lang="en" data-gate>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<!-- Draft site: remove the next line when this replaces the main portfolio -->
-<meta name="robots" content="noindex">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sofía Odeh, mechanical engineer</title>
-<meta name="description" content="Mechanical engineer working on precision hardware, robotics and detector instrumentation. Available from January 2027; eligible to work in the EU, Switzerland and the USA.">
-<meta property="og:title" content="Sofía Odeh, mechanical engineer">
-<meta property="og:description" content="Mechanical engineer working on precision hardware, robotics and detector instrumentation. Available from January 2027; eligible to work in the EU, Switzerland and the USA.">
-<meta property="og:image" content="images/portrait.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
-<link rel="stylesheet" href="assets/tolerance.css">
-<script src="assets/redlines.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sofia Odeh - Mechanical Engineer & Astrophysics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --navy:       #1a2340;
+            --navy-mid:   #22304f;
+            --navy-light: #2e4070;
+            --gold:       #b8982a;
+            --gold-light: #d4af5a;
+            --gold-pale:  #e8d49a;
+            --maroon:     #6b2737;
+            --cream:      #f5f2eb;
+            --text-dark:  #1a2340;
+            --text-light: #f5f2eb;
+            --text-muted: #8a9ab8;
+        }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            font-weight: 300;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--cream);
+        }
+
+        /* ===== NAV ===== */
+        nav {
+            background: var(--navy);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 0.9rem 0;
+            border-bottom: 1px solid rgba(184,152,42,0.25);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            color: var(--gold-light);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.78rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--gold-light); }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: var(--navy);
+            color: var(--text-light);
+            padding: 5.5rem 2rem 3.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 80% at 50% 120%, rgba(184,152,42,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 10% 20%, rgba(107,39,55,0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-rule {
+            width: 48px;
+            height: 1px;
+            background: var(--gold);
+            margin: 0 auto 1.2rem;
+            opacity: 0.7;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.6rem;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.55rem;
+            color: var(--text-light);
+            position: relative;
+        }
+
+        .hero .subtitle {
+            font-size: 0.82rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold-pale);
+            opacity: 0.85;
+            margin-bottom: 0.3rem;
+            position: relative;
+        }
+
+        .hero .subtitle + .subtitle {
+            color: var(--text-muted);
+            font-size: 0.76rem;
+            margin-bottom: 0;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-top: 1.6rem;
+            position: relative;
+        }
+
+        .resume-preview {
+            margin: 2rem auto 0;
+            max-width: 240px;
+            width: 100%;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .resume-preview:hover {
+            transform: translateY(-3px);
+        }
+
+        .resume-preview a {
+            display: block;
+            text-decoration: none;
+            color: var(--text-light);
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(184,152,42,0.35);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 8px 26px rgba(0,0,0,0.14);
+        }
+
+        .resume-preview img {
+            display: block;
+            width: 100%;
+            height: auto;
+            background: #f8f4ee;
+        }
+
+        .resume-preview-label {
+            display: block;
+            padding: 0.8rem 0.9rem;
+            text-align: center;
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold-pale);
+            background: rgba(26,35,64,0.65);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.42rem 1.1rem;
+            background: transparent;
+            color: var(--gold-pale);
+            text-decoration: none;
+            border-radius: 2px;
+            border: 1px solid rgba(184,152,42,0.4);
+            font-size: 0.74rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: all 0.25s;
+        }
+
+        .btn:hover {
+            background: rgba(184,152,42,0.12);
+            border-color: var(--gold-light);
+            color: var(--gold-light);
+        }
+
+        /* ===== ABOUT ===== */
+        .about-section {
+            background: var(--cream);
+            padding: 5rem 2rem;
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 0.4rem;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 400;
+            color: var(--navy);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3.5rem;
+            align-items: start;
+            max-width: 940px;
+            margin: 0 auto;
+        }
+
+        .profile-image {
+            position: relative;
+            padding-left: 10px;
+            padding-bottom: 10px;
+        }
+
+        .profile-image img {
+            width: 100%;
+            display: block;
+            border-radius: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* maroon offset border behind */
+        .profile-image::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 0px;
+            right: 10px;
+            bottom: 0px;
+            border: 2px solid var(--maroon);
+            border-radius: 2px;
+            opacity: 0.55;
+            z-index: 0;
+        }
+
+        /* gold corner accent top-right */
+        .profile-image::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 24px;
+            height: 24px;
+            border-top: 2px solid var(--gold);
+            border-right: 2px solid var(--gold);
+            z-index: 2;
+        }
+
+        .about-content {
+            font-size: 0.97rem;
+            line-height: 1.95;
+            color: #3a4a5c;
+        }
+
+        .about-content p { margin-bottom: 1.4rem; }
+        .about-content p:last-child { margin-bottom: 0; }
+
+        /* ===== PROJECTS ===== */
+        .projects-section {
+            background: var(--navy);
+            padding: 5rem 2rem;
+        }
+
+        .projects-section .section-label { color: var(--gold); }
+        .projects-section .section-title { color: var(--text-light); }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.4rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(184,152,42,0.18);
+            border-radius: 2px;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: transform 0.25s, border-color 0.25s, background 0.25s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(184,152,42,0.5);
+            background: rgba(255,255,255,0.07);
+        }
+
+        .project-header {
+            padding: 1.2rem 1.4rem 1rem;
+            border-bottom: 1px solid rgba(184,152,42,0.15);
+        }
+
+        .project-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--gold-pale);
+            letter-spacing: 0.03em;
+        }
+
+        .project-content { padding: 1rem 1.4rem 1.3rem; }
+
+        .project-content p {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            line-height: 1.75;
+        }
+
+        .project-status {
+            display: inline-block;
+            padding: 0.2rem 0.65rem;
+            border: 1px solid rgba(184,152,42,0.35);
+            color: var(--gold-pale);
+            border-radius: 2px;
+            font-size: 0.68rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-top: 0.9rem;
+        }
+
+        .click-hint {
+            color: var(--gold);
+            font-size: 0.77rem;
+            margin-top: 0.5rem;
+            opacity: 0;
+            transition: opacity 0.25s;
+            letter-spacing: 0.04em;
+        }
+
+        .project-card:hover .click-hint { opacity: 1; }
+
+        div.project-card:hover { transform: none; }
+
+        .nda-note {
+            max-width: 1100px;
+            margin: 2.5rem auto 0;
+            padding: 0 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 0.03em;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #111926;
+            color: var(--text-light);
+            text-align: center;
+            padding: 3rem 2rem;
+            border-top: 1px solid rgba(184,152,42,0.2);
+        }
+
+        .footer-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 300;
+            color: var(--gold-light);
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.82rem;
+            letter-spacing: 0.08em;
+            transition: color 0.25s;
+        }
+
+        .footer-links a:hover { color: var(--gold-light); }
+
+        .footer-copy {
+            font-size: 0.7rem;
+            color: rgba(138,154,184,0.45);
+            letter-spacing: 0.1em;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-image {
+                max-width: 240px;
+                margin: 0 auto 1rem;
+            }
+
+            .nav-links { gap: 1.2rem; font-size: 0.72rem; }
+            .project-grid { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
+
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<section class="gate" aria-labelledby="gate-h">
-<div class="gate-inner">
-<h1>Sofía Odeh</h1>
-<p class="facts">Mechanical engineer. Available from January 2027. Spanish (EU) citizen. Eligible to work in the EU, Switzerland and the USA. <a href="images/SofiaOdeh_Resume.pdf">Résumé (PDF)</a></p>
-<h2 id="gate-h">How would you like to read this drawing?</h2>
-<div class="choices">
-<button type="button" class="choice" data-choose="off"><span class="status">Status: released</span><span class="name">Drawing only</span><span>Clean and fast: projects, results, résumé.</span></button>
-<button type="button" class="choice red" data-choose="on"><span class="status">Status: marked up</span><span class="name">With redlines</span><span>The same drawing, plus my notes in the margin.</span></button>
-</div>
-<p class="small">You can switch anytime with the Redlines switch at the top of every page.</p>
-</div>
-</section>
-<div class="sheet">
-<header class="site-header">
-<a class="brand" href="index.html">SO / Sofía Odeh</a>
-<nav class="fitnav" aria-label="Main">
-<a href="index.html#core" aria-label="Core skills"><span class="code">H7/p6</span><span class="word">Core</span></a>
-<a href="research.html" aria-label="Research"><span class="code">H7/k6</span><span class="word">Research</span></a>
-<a href="index.html#inquiry" aria-label="Inquiry"><span class="code">H7/g6</span><span class="word">Inquiry</span></a>
-<a class="plain" href="about.html">About</a>
-<a class="plain" href="images/SofiaOdeh_Resume.pdf">Résumé</a>
-</nav>
-<button type="button" class="switch" data-redline-switch aria-pressed="false"><span class="track" aria-hidden="true"><span class="knob"></span></span><span class="switch-label">Redlines off</span></button>
-</header>
-<main id="main">
-<div class="row first">
-<div class="gutter">SO-000<br>Rev J</div>
-<div class="body">
-<div class="hero-id">
-<h1>Sofía Odeh</h1>
-<figure class="detail"><img src="images/portrait.jpg" alt="Portrait of Sofía Odeh" width="160" height="160"><figcaption>Detail A, scale 1:1</figcaption></figure>
-</div>
-<p class="lede">Mechanical engineer working on precision hardware, robotics, and the instruments that measure what we can’t see.</p>
-<p class="facts">B.S. Mechanical Engineering, minor in Astrophysics, Northeastern University. Available from January 2027. Spanish (EU) citizen. Eligible to work in the EU, Switzerland and the USA.</p>
-<ul class="links">
-<li><a href="images/SofiaOdeh_Resume.pdf">Résumé (PDF)</a></li>
-<li><a href="mailto:odeh.s@northeastern.edu">Email</a></li>
-<li><a href="https://www.linkedin.com/in/sofiaodeh">LinkedIn</a></li>
-<li><a href="https://github.com/sofiaodeh">GitHub</a></li>
-</ul>
-</div>
-<div class="margin"><p class="redline">I came to engineering sideways.</p></div>
-</div>
-<section id="core" aria-labelledby="core-h">
-<div class="row major fit-head">
-<div class="gutter"><span class="code">H7/p6</span><svg viewBox="0 0 120 124" width="120" height="124" role="img" aria-label="Tolerance zones: hole H7 from 0 to plus 21 micrometres, shaft p6 from +22 to +35 micrometres, a interference fit">
-<line x1="2" y1="70" x2="118" y2="70" stroke="currentColor" stroke-width="1.2" stroke-dasharray="10 3 2 3"/>
-<rect x="12" y="36.4" width="42" height="33.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<rect x="66" y="14.0" width="42" height="20.8" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.5"/>
-<text x="33" y="120" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor">H7</text>
-<text x="87" y="120" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor">p6</text>
-</svg></div>
-<div class="body"><h2 id="core-h">Core</h2><p class="fit-caption">Interference fit: pressed in, permanent. Nothing here slips.</p></div>
-<div class="margin"></div>
-</div>
-<div class="row">
-<div class="gutter">SO-001</div>
-<div class="body">
-<h3><a href="birdtoe.html">Bird-Toe Adaptive Gripper</a></h3>
-<p>Senior capstone, actuation lead. A soft robotic finger closed by a twisted string actuator and held by a self-locking worm gear: 100 cycles without failure, zero slip during unpowered holds.</p>
-</div>
-<div class="margin"><p class="redline">It keeps its grip with the motor off.</p></div>
-</div>
-<div class="row">
-<div class="gutter">SO-002</div>
-<div class="body">
-<h3><a href="lutron.html">Lutron Electronics</a></h3>
-<p>Co-op, 2024. Tooling for the Ketra D2 Downlight line: five tools developed, two certified and deployed, ±0.005" positioning across a 10+ part tolerance stack.</p>
-</div>
-<div class="margin"><p class="redline">Successful tools balance precision with human factors.</p></div>
-</div>
-<div class="row">
-<div class="gutter">SO-003</div>
-<div class="body">
-<h3><a href="linespect.html">LineSpect</a></h3>
-<p>Co-op, 2025. The only mechanical engineer on a submersible light-sheet microscope for detecting harmful algal blooms: optical housings, packaging, test jigs and optical characterization.</p>
-</div>
-<div class="margin"><p class="redline">Start from what the measurement needs, design outward.</p></div>
-</div>
-<div class="row">
-<div class="gutter">More</div>
-<div class="body">
-<p>Also: <a href="nest.html">NEST lunar exploration</a> (SEDS mechanical lead) and <a href="resilience.html">Resilience Engineering</a> (interactive museum exhibit).</p>
-</div>
-<div class="margin"></div>
-</div>
-<p class="small" style="margin: 0 0 8px">Industry work at Lutron and LineSpect is under NDA; I’m happy to discuss scope and my role in an interview.</p>
-</section>
-<section id="research" aria-labelledby="research-h">
-<div class="row major fit-head">
-<div class="gutter"><span class="code">H7/k6</span><svg viewBox="0 0 120 124" width="120" height="124" role="img" aria-label="Tolerance zones: hole H7 from 0 to plus 21 micrometres, shaft k6 from +2 to +15 micrometres, a transition fit">
-<line x1="2" y1="70" x2="118" y2="70" stroke="currentColor" stroke-width="1.2" stroke-dasharray="10 3 2 3"/>
-<rect x="12" y="36.4" width="42" height="33.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<rect x="66" y="46.0" width="42" height="20.8" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.5"/>
-<text x="33" y="120" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor">H7</text>
-<text x="87" y="120" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor">k6</text>
-</svg></div>
-<div class="body"><h2 id="research-h">Research</h2><p class="fit-caption">Transition fit: still settling. Questions, not just projects.</p></div>
-<div class="margin"></div>
-</div>
-<div class="row">
-<div class="gutter">SO-004</div>
-<div class="body">
-<h3><a href="grams.html">GRAMS detector hardware</a></h3>
-<p>Aramaki Lab, 2024 to present. Scintillator arrays and a cosmic-muon coincidence system used to characterize the veto for the GRAMS flight detector; mounting systems for a liquid argon TPC; 1M+ events analyzed in Python.</p>
-</div>
-<div class="margin"><p class="redline">Detector hardware built to measure particles no one can see.</p></div>
-</div>
-<div class="row">
-<div class="gutter">Study</div>
-<div class="body">
-<h3><a href="research.html#inquiry-study">Creative reasoning in technical practice</a></h3>
-<p>An IRB-approved study, run through the Art of Inquiry podcast, on how creative reasoning shapes technical work. PEAK Experiences Summit Award.</p>
-</div>
-<div class="margin"></div>
-</div>
-</section>
-<section id="inquiry" aria-labelledby="inquiry-h">
-<div class="row major fit-head">
-<div class="gutter"><span class="code">H7/g6</span><svg viewBox="0 0 120 124" width="120" height="124" role="img" aria-label="Tolerance zones: hole H7 from 0 to plus 21 micrometres, shaft g6 from -20 to -7 micrometres, a clearance fit">
-<line x1="2" y1="70" x2="118" y2="70" stroke="currentColor" stroke-width="1.2" stroke-dasharray="10 3 2 3"/>
-<rect x="12" y="36.4" width="42" height="33.6" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<rect x="66" y="81.2" width="42" height="20.8" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.5"/>
-<text x="33" y="120" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor">H7</text>
-<text x="87" y="120" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="currentColor">g6</text>
-</svg></div>
-<div class="body"><h2 id="inquiry-h">Inquiry</h2><p class="fit-caption">Clearance fit: always a little room to move.</p></div>
-<div class="margin"></div>
-</div>
-<div class="row">
-<div class="gutter">Play</div>
-<div class="body">
-<h3><a href="palmas.html">Palmas</a></h3>
-<p>An interactive work that listens to your palmas, watches you dance, and teaches you the compás. A woven field of threads that vibrates: the closer to compás, the more light. Mic and camera run only on your device.</p>
-</div>
-<div class="margin"><p class="redline">Escucha con las manos.</p></div>
-</div>
-<div class="row">
-<div class="gutter">Make</div>
-<div class="body">
-<h3><a href="lamp.html">Raíces / Judhur lamp</a></h3>
-<p>A 3D-printed nylon lattice of Mudéjar stars, lined by hand with kozo washi. Modeled in SolidWorks as one printable body.</p>
-</div>
-<div class="margin"><p class="redline">Roots, in Spanish and in Arabic.</p></div>
-</div>
-<div class="row">
-<div class="gutter">Listen</div>
-<div class="body">
-<h3><a href="art-of-inquiry.html">The Art of Inquiry</a></h3>
-<p>A podcast with scientists, engineers and designers about the judgment and perspective behind their work.</p>
-</div>
-<div class="margin"><p class="redline">The philosophy never left.</p></div>
-</div>
-<div class="row">
-<div class="gutter">Write</div>
-<div class="body">
-<h3><a href="nusci.html">NU SCI Magazine newsletter</a></h3>
-<p>Founded a weekly science newsletter presenting research in a curiosity-driven format. 2023 to 2025.</p>
-</div>
-<div class="margin"></div>
-</div>
-<div class="row">
-<div class="gutter">Build</div>
-<div class="body">
-<h3><a href="yawm.html">Yawm (يوم)</a></h3>
-<p>A private web app for the whole day, from strength training to reading and reflection, synced between phone and laptop.</p>
-</div>
-<div class="margin"></div>
-</div>
-</section>
-</main>
-<footer class="site-footer">
-<div class="titleblock">
-<div><span class="f">Drawn by</span><span>S. Odeh</span></div>
-<div><span class="f">Dwg no.</span><span>SO-000</span></div>
-<div><span class="f">Rev</span><span>J</span></div>
-<div class="wide"><span class="f">Title</span><span>General arrangement</span></div>
-<div><span class="f">Status</span><span>Released</span></div>
-<div class="wide last-row"><span class="f">Contact</span><a href="mailto:odeh.s@northeastern.edu">odeh.s@northeastern.edu</a></div>
-<div class="last-row"><span class="f">Sheet</span><span>1 of 1</span></div>
-</div>
-</footer>
-</div>
+
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">Sofia Odeh</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-rule"></div>
+        <h1>Sofia Odeh</h1>
+        <p class="subtitle">Mechanical Engineer &nbsp;·&nbsp; Astrophysics Minor</p>
+        <p class="subtitle">Northeastern University &nbsp;·&nbsp; Graduating December 2026</p>
+        <p class="subtitle">Available January 2027 &nbsp;·&nbsp; Spanish (EU) citizen, eligible to work in the EU and Switzerland</p>
+        <div class="contact-buttons">
+            <a href="mailto:odeh.s@northeastern.edu" class="btn">Email</a>
+            <a href="https://www.linkedin.com/in/sofiaodeh" class="btn" target="_blank">LinkedIn</a>
+            <a href="tel:914-527-5222" class="btn">(914) 527-5222</a>
+        </div>
+        <div class="resume-preview">
+            <a href="images/SofiaOdeh_Resume.pdf" target="_blank" rel="noopener noreferrer">
+                <img src="images/sofia-resume-preview.svg" alt="Sofia Odeh resume preview" />
+                <span class="resume-preview-label">Open Resume</span>
+            </a>
+        </div>    </section>
+
+    <section id="about" class="about-section">
+        <p class="section-label">Background</p>
+        <h2 class="section-title">About Me</h2>
+        <div class="about-container">
+            <div class="profile-image">
+                <img src="images/sofia-headshot.jpg" alt="Sofia Odeh">
+            </div>
+            <div class="about-content">
+                <p>
+                    I came to engineering sideways. I was a curious child who gravitated toward philosophy and the big metaphysical questions (though I didn't have words for it yet), which turned into wanting to study space. I was also good at math and physics, and I wanted something practical that still left room to move, so I chose mechanical engineering. I didn't really understand what engineering was until I was truly in it.
+                </p>
+                <p>
+                    My best days move between CAD, the workshop, and the test bench. At LineSpect, I was the only mechanical engineer on a submersible microscope. At Lutron Electronics, I designed tooling for a production line. At Northeastern's Aramaki Lab, I build detector hardware for the GRAMS experiment, and this term I lead the actuation system for my capstone team's robotic gripper.
+                </p>
+                <p>
+                    What changed me was the way of thinking: break a problem down to what you actually know, then build it back up from there. That habit has spread well beyond the lab and into how I approach most things. I'm drawn to the places where engineering meets physics and art, like detector hardware built to measure particles no one can see, or a lamp whose form comes from a Mud&eacute;jar star pattern and a material I had to test my way into. The astrophysics minor is the part of me that never stopped wanting to study space, and it's why I like working inside the physics of an instrument, not only around it.
+                </p>
+                <p>
+                    The philosophy never left. In 2025 I started <a href="https://sofiaodeh.github.io/artofinquiry/" target="_blank" rel="noopener noreferrer" style="color: var(--maroon); text-decoration: underline; text-underline-offset: 0.15em;">The Art of Inquiry</a>, a podcast where I talk with scientists, engineers, and designers about the judgment and perspective behind their work, the part that rarely makes it into papers. It also runs as an IRB-approved research study on how creative reasoning shapes technical practice, which received a PEAK Experiences Summit Award.
+                </p>
+                <p>
+                    I speak English and Spanish natively, Italian at an intermediate level, and German is next. Away from work I write poetry, swing dance, and look for a rock or blues show in whatever city I'm in.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects-section">
+        <p class="section-label">Work</p>
+        <h2 class="section-title">Projects & Experience</h2>
+        <div class="project-grid">
+
+            <a href="aramaki-lab.html" class="project-card">
+                <div class="project-header"><h3>Aramaki Lab Research</h3></div>
+                <div class="project-content">
+                    <p>Built scintillator arrays and a cosmic muon coincidence system whose data is used to characterize the veto system for the GRAMS flight detector. Designed 3D-printed mounting systems for a liquid argon detector, fixed a grounding problem in the readout, and analyzed 1M+ events in Python.</p>
+                    <span class="project-status">2024 – Present</span>
+                    <p class="click-hint">View details →</p>
+                </div>
+            </a>
+
+            <a href="lamp.html" class="project-card">
+                <div class="project-header"><h3>Raíces / Judhur Lamp</h3></div>
+                <div class="project-content">
+                    <p>A pendant lamp with a 3D-printed PETG lattice skeleton based on an 8-pointed Mudéjar star pattern and a cast agar bioplastic skin. Modeled parametrically in SolidWorks from a single 16-fold repeat unit, as one printable body.</p>
+                    <span class="project-status">Personal project – In progress</span>
+                    <p class="click-hint">View details →</p>
+                </div>
+            </a>
+
+            <a href="linespect.html" class="project-card">
+                <div class="project-header"><h3>LineSpect Co-Op</h3></div>
+                <div class="project-content">
+                    <p>The only mechanical engineer at an optics startup building a submersible light-sheet microscope for early detection of harmful algal blooms. Designed optical housings and mounts, packaged electronics and wiring into a compact enclosure, built test jigs, and ran optical characterization.</p>
+                    <span class="project-status">Co-op 2025</span>
+                    <p class="click-hint">View details →</p>
+                </div>
+            </a>
+
+            <a href="lutron.html" class="project-card">
+                <div class="project-header"><h3>Lutron Electronics Co-Op</h3></div>
+                <div class="project-content">
+                    <p>Designed precision tooling for the Ketra D2 Downlight assembly line. Tolerance analysis, rapid prototyping in Creo Parametric, and cross-functional design reviews between engineering and production.</p>
+                    <span class="project-status">Co-op 2024</span>
+                    <p class="click-hint">View details →</p>
+                </div>
+            </a>
+
+            <a href="https://sofiaodeh.github.io/birdtoe/" class="project-card" target="_blank" rel="noopener noreferrer">
+                <div class="project-header"><h3>Bird-Toe Adaptive Gripper (Senior Capstone)</h3></div>
+                <div class="project-content">
+                    <p>A robotic finger inspired by the tendon lock in a perching bird's toes: a soft fin-ray finger that wraps around objects, closed by a twisted string actuator and held by a self-locking worm gear, so it keeps its grip with the motor off. As actuation lead on a five-person team, I sized the actuator and selected the motor and driver, designed and built a bench test rig largely from parts already in the lab, and characterized the actuator (100 cycles without failure, zero slip during unpowered holds). I also built a parametric SolidWorks model of the finger and ran FEA studies on rib layout to find what makes it wrap, designed the clamp-on actuator module that mounts to the printed fingers, and built the project website. Live demo at Capstone Day, December 2026.
+                    <span class="project-status">2026 – In progress</span>
+                </div>
+            </a>
+
+            <a href="https://sofiaodeh.github.io/artofinquiry/" class="project-card" target="_blank">
+                <div class="project-header"><h3>Art of Inquiry Podcast</h3></div>
+                <div class="project-content">
+                    <p>A podcast about people whose work crosses disciplines. I interview researchers, designers, and thinkers, handling everything from guest outreach to recording, editing, brand design, and distribution.</p>
+                    <span class="project-status">2025 – Present</span>
+                    <p class="click-hint">Visit website →</p>
+                </div>
+            </a>
+
+            <a href="nest.html" class="project-card">
+                <div class="project-header"><h3>NEST — Lunar Exploration</h3></div>
+                <div class="project-content">
+                    <p>Led the mechanical redesign and prototyping of networked mini-COBRA robotic modules for coordinated lunar surface exploration. CAD, 3D printing, assembly, and testing.</p>
+                    <span class="project-status">Apr 2024 – Dec 2025</span>
+                    <p class="click-hint">View details →</p>
+                </div>
+            </a>
+
+            <a href="cornerstone.html" class="project-card">
+                <div class="project-header"><h3>Resilience Engineering</h3></div>
+                <div class="project-content">
+                    <p>Created an interactive museum exhibit on campus safety using Arduino, C++, and laser-cutting techniques.</p>
+                    <span class="project-status">Completed</span>
+                    <p class="click-hint">View details →</p>
+                </div>
+            </a>
+
+            <a href="nusci.html" class="project-card">
+                <div class="project-header"><h3>NU SCI Magazine</h3></div>
+                <div class="project-content">
+                    <p>Founded a weekly science newsletter presenting research in a non-traditional, curiosity-driven format.</p>
+                    <span class="project-status">2023 – 2025</span>
+                    <p class="click-hint">View details →</p>
+                </div>
+            </a>
+
+            <a href="daily.html" class="project-card">
+                <div class="project-header"><h3>Yawm (يوم) — Personal Tracker App</h3></div>
+                <div class="project-content">
+                    <p>A private, installable web app for the whole day: habits, strength training, cycle-aware food, money, reading, music and reflection, synced between my phone and laptop. I defined the requirements and design, built it with AI-assisted coding, and deployed it on Cloudflare with serverless storage and email-code login.</p>
+                    <span class="project-status">Personal project – 2026</span>
+                    <p class="click-hint">View details →</p>
+                </div>
+            </a>
+
+        </div>
+        <p class="nda-note">Industry work at Lutron Electronics and LineSpect is under NDA. I am happy to discuss scope and my role in an interview.</p>
+    </section>
+
+    <footer id="contact">
+        <p class="footer-title">Let's Connect</p>
+        <div class="footer-links">
+            <a href="mailto:odeh.s@northeastern.edu">odeh.s@northeastern.edu</a>
+            <a href="tel:914-527-5222">(914) 527-5222</a>
+            <a href="https://www.linkedin.com/in/sofiaodeh" target="_blank">LinkedIn</a>
+            <a href="images/SofiaOdeh_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
+        </div>
+        <p class="footer-copy">© 2026 Sofia Odeh</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
 </body>
 </html>
