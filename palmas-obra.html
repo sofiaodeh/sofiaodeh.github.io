@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palmas — Sofía Odeh</title>
+<meta name="description" content="An interactive work by Sofía Odeh that listens to your palmas, watches you dance, and teaches you the flamenco compás.">
+<meta property="og:title" content="Palmas — Sofía Odeh">
+<meta property="og:description" content="An interactive work by Sofía Odeh that listens to your palmas, watches you dance, and teaches you the flamenco compás.">
+<meta property="og:image" content="images/palmas/palmas-ole.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap">
+<link rel="stylesheet" href="assets/tolerance.css">
+<script src="assets/redlines.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sheet">
+<header class="site-header">
+<a class="brand" href="index.html">SO / Sofía Odeh</a>
+<nav class="fitnav" aria-label="Main">
+<a href="index.html#core" aria-label="Core skills"><span class="code">H7/p6</span><span class="word">Core</span></a>
+<a href="research.html" aria-label="Research"><span class="code">H7/k6</span><span class="word">Research</span></a>
+<a href="index.html#inquiry" aria-label="Inquiry"><span class="code">H7/g6</span><span class="word">Inquiry</span></a>
+<a class="plain" href="about.html">About</a>
+<a class="plain" href="images/SofiaOdeh_Resume.pdf">Résumé</a>
+</nav>
+<button type="button" class="switch" data-redline-switch aria-pressed="false"><span class="track" aria-hidden="true"><span class="knob"></span></span><span class="switch-label">Redlines off</span></button>
+</header>
+<main id="main">
+<div class="row first">
+<div class="gutter">SO-011<br><span class="code">H7/g6</span></div>
+<div class="body">
+<h1 style="font-size: clamp(2.4rem, 5vw, 3.6rem)">Palmas</h1>
+<p class="meta">Interactive work, 2026. Runs in the browser with your microphone and camera.</p>
+<p class="lede" style="max-width: 46ch">Palmas began as a wish to learn compás before I had it. A woven field of threads that vibrates: with every clap and stamp, the sound raises hands and a foot out of the weave. The closer to compás, the more light.</p>
+<p lang="es"><i>Palmas nace de querer aprender el compás sin tenerlo todavía. Un tejido de hilos que vibra: con cada palma y cada pisada, el sonido levanta unas manos y un pie desde el tejido. Cuanto más a compás, más luz.</i></p>
+<a class="enter" href="palmas.html">Entrar en la obra <span style="font-weight:400">· enter the work</span></a>
+<p class="small" style="margin-top: 10px">Tap anywhere on this page and the threads answer. Best with headphones. The microphone and camera stay on your device; nothing is recorded or sent.</p>
+</div>
+<div class="margin"><p class="redline">Escucha con las manos.</p></div>
+</div>
+<section class="stage" aria-label="Palmas during a streak, screen capture">
+<video id="loop" autoplay muted loop playsinline preload="metadata" poster="images/palmas/palmas-poster.jpg" aria-describedby="loop-cap">
+<source src="images/palmas/palmas-streak.mp4" type="video/mp4">
+</video>
+<div class="cap"><span id="loop-cap">Screen capture, Tangos, level 1. Racha 14 to 21, every clap on time: the hands and foot rise out of the threads and a pattern blooms through the weave.</span><button type="button" id="loopBtn" aria-pressed="false">Pause</button></div>
+</section>
+<script>
+(function(){ var v=document.getElementById('loop'), b=document.getElementById('loopBtn');
+  function set(p){ if(p){ v.pause(); b.textContent='Play'; b.setAttribute('aria-pressed','true'); } else { v.play().catch(function(){}); b.textContent='Pause'; b.setAttribute('aria-pressed','false'); } }
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ v.removeAttribute('autoplay'); set(true); }
+  b.addEventListener('click', function(){ set(!v.paused); });
+})();
+</script>
+<div class="row major">
+<div class="gutter">A<br>On compás</div>
+<div class="body">
+<h2 class="sub">What a streak looks like</h2>
+<p>Every complete compás raises a jaleo card, the shouts a flamenco audience gives the dancer: ¡Olé!, ¡Eso es!, ¡Toma que toma! Every fourth clean compás in a row, a hidden pattern blooms through the threads. Stay on time and the tempo creeps up.</p>
+<div class="figs dark">
+<figure><img src="images/palmas/palmas-ole.jpg" alt="A red ¡Olé! card over the vibrating threads during a 35-compás streak" loading="lazy"><figcaption>¡Olé! Racha 35, 140 bpm.</figcaption></figure>
+<figure><img src="images/palmas/palmas-bloom.jpg" alt="The full pattern blooming through the threads, hands and foot lit in coral" loading="lazy"><figcaption>The bloom, every fourth clean compás.</figcaption></figure>
+<figure><img src="images/palmas/palmas-toma.jpg" alt="A large ¡Toma que toma! card across the screen" loading="lazy"><figcaption>¡Toma que toma! Racha 33.</figcaption></figure>
+</div>
+</div>
+<div class="margin"><p class="redline">Cuanto más a compás, más luz.</p></div>
+</div>
+<div class="row ">
+<div class="gutter">B<br>Listening</div>
+<div class="body">
+<h2 class="sub">How it listens</h2>
+<ul>
+<li>The microphone tells apart claras (sharp claps), sordas (soft, cupped claps) and golpes (stamps). You teach it your own claps first.</li>
+<li>The camera sees you dance, so moving with the compás counts too.</li>
+<li>A timing check measures the delay of your speakers or headphones, so on time means on time.</li>
+<li>With a song, it listens to the music and guesses the palo.</li>
+</ul>
+</div>
+<div class="margin"></div>
+</div>
+<div class="row ">
+<div class="gutter">C<br>Learning</div>
+<div class="body">
+<h2 class="sub">Four levels, seven palos</h2>
+<div class="table-wrap"><table class="dwg levels">
+<thead><tr><th scope="col" style="width: 22%">Level</th><th scope="col">What you do</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 · El pie</th><td>Stamp on the first beat of each compás while the hands clap. Feel where the cycle begins.</td></tr>
+<tr><th scope="row">2 · El pulso</th><td>Clap every beat: sharp claras on the accents, soft sordas in between.</td></tr>
+<tr><th scope="row">3 · El compás</th><td>Clap only the accents, the shape of the palo.</td></tr>
+<tr><th scope="row">4 · Contratiempo</th><td>Clap halfway between the beats, the second palmero’s part.</td></tr>
+</tbody></table></div>
+<p style="margin-top: 14px">Tangos, Soleá, Alegrías, Bulerías, Seguiriyas, Sevillanas and Rumba. After each session it shows your percentage on time, your best streak, whether you rush or drag, and how close you were on each beat of the cycle.</p>
+</div>
+<div class="margin"></div>
+</div>
+<section id="wall" hidden aria-labelledby="wall-h">
+<div class="row major">
+<div class="gutter">D<br>El muro</div>
+<div class="body">
+<h2 class="sub" id="wall-h">The jaleo wall</h2>
+<p>Every time someone holds four clean compases in a row, Palmas adds their shout here. Anonymous: only the shout, the palo, the tempo and the streak. <span id="wallTotal"></span></p>
+<ul class="wall-grid" id="wallGrid" aria-live="polite"></ul>
+</div>
+<div class="margin"><p class="redline">¡Toma que toma!</p></div>
+</div>
+</section>
+<div class="row major">
+<div class="gutter">Credits</div>
+<div class="body">
+<p>Sofía Odeh, 2026. The hidden shapes come from my painted studies; the threads, the listening and the code were built with Claude.</p>
+<ul class="outlinks"><li><a href="palmas.html">Enter the work</a></li></ul>
+</div>
+<div class="margin"></div>
+</div>
+<div class="row ">
+<div class="gutter">Tools</div>
+<div class="body">
+<p class="skills">JavaScript, Web Audio API, Canvas, onset detection and clap classification, camera input, latency calibration</p>
+</div>
+<div class="margin"></div>
+</div>
+</main>
+</main>
+<footer class="site-footer">
+<div class="titleblock">
+<div><span class="f">Drawn by</span><span>S. Odeh</span></div>
+<div><span class="f">Dwg no.</span><span>SO-011</span></div>
+<div><span class="f">Rev</span><span>J</span></div>
+<div class="wide"><span class="f">Title</span><span>Palmas</span></div>
+<div><span class="f">Status</span><span>Released</span></div>
+<div class="wide last-row"><span class="f">Contact</span><a href="mailto:odeh.s@northeastern.edu">odeh.s@northeastern.edu</a></div>
+<div class="last-row"><span class="f">Sheet</span><span>1 of 1</span></div>
+</div>
+</footer>
+</div>
+<script src="assets/wall-config.js"></script>
+<script src="assets/wall.js"></script>
+<script src="assets/threads.js"></script>
+</body>
+</html>

@@ -183,10 +183,11 @@ figcaption { font-size: 0.9rem; color: var(--ink-2); margin-top: 6px; }
 }
 
 /* ---------- Hero identity: name + detail-view portrait ---------- */
-.hero-id { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; margin-bottom: 0.6em; }
-.hero-id h1 { margin: 0; }
+.hero-id { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 32px; }
+.hero-text { flex: 1 1 320px; min-width: 0; max-width: 62ch; }
+.hero-text h1 { margin-bottom: 0.3em; }
 .detail { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0; }
-.detail img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--ink); padding: 5px; background: var(--paper); display: block; }
+.detail img { width: 260px; height: 260px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--ink); padding: 5px; background: var(--paper); display: block; }
 .detail figcaption { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-2); margin: 0; }
 
 /* ---------- Project pages ---------- */
@@ -198,3 +199,28 @@ figcaption { font-size: 0.9rem; color: var(--ink-2); margin-top: 6px; }
 .note { font-size: 1rem; border-left: 0; padding: 12px 14px; background: var(--paper-2); }
 .skills { font-size: 1rem; color: var(--ink-2); }
 h2.sub { font-size: 1.5rem; margin-top: 0; }
+
+@media (max-width: 960px) {
+  .hero-id { justify-content: flex-start; }
+  .detail img { width: 200px; height: 200px; }
+}
+
+/* ---------- Palmas: the piece breaks through the drawing ---------- */
+.stage { background: #000; color: #f3e9d8; margin: 8px -32px 0; position: relative; }
+.stage video, .stage img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 750; object-fit: cover; }
+.stage .cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 12px 32px 16px; font: 0.85rem var(--mono); color: #bba996; }
+.stage .cap button { min-height: 40px; padding: 0 14px; background: transparent; color: #f3e9d8; border: 1px solid #5a4540; border-radius: 20px; font: 0.8rem var(--mono); cursor: pointer; }
+.enter { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; background: #B8341E; color: #fff; text-decoration: none; font-weight: 600; border-radius: 2px; margin-top: 6px; }
+.enter:hover { background: #1D2024; color: #fff; }
+.figs.dark img { background: #000; border-color: #000; }
+.levels { width: 100%; }
+@media (max-width: 960px) { .stage { margin: 8px -20px 0; } .stage .cap { padding: 10px 20px 14px; } }
+
+/* ---------- Living Palmas page ---------- */
+canvas.threads { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
+.wall-grid { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 26px 22px; }
+.wall-grid li { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.jcard { display: inline-block; background: #d4222a; color: #0d0909; box-shadow: 6px 6px 0 #2a44b0; padding: 6px 14px 8px; transform: rotate(var(--tilt, -3deg));
+  font: 400 1.5rem/1.05 "Archivo Black", "Arial Black", sans-serif; text-transform: uppercase; letter-spacing: -0.01em; }
+.jmeta { font: 0.78rem var(--mono); color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { .jcard { transform: none; } }

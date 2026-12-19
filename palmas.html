@@ -102,6 +102,7 @@ kbd{font:600 .78rem ui-monospace,monospace;border:1px solid var(--line);border-r
 }
 @media (prefers-reduced-motion: reduce){ .card{transition:none} }
 </style>
+<script src="assets/wall-config.js"></script>
 </head>
 <body>
 <canvas id="stage" aria-label="A vibrating field of threads from which clapping hands and a stamping foot rise on the beat"></canvas>
@@ -184,7 +185,7 @@ kbd{font:600 .78rem ui-monospace,monospace;border:1px solid var(--line);border-r
   <h2>Sobre la obra.</h2>
   <p id="stEs">Palmas nace de querer aprender el compás sin tenerlo todavía. Un tejido de hilos que vibra: con cada palma y cada pisada, el sonido levanta unas manos y un pie desde el tejido. Cuanto más a compás, más luz.</p>
   <p class="en" id="stEn">Palmas began as a wish to learn compás before I had it. A woven field of threads that vibrates: with every clap and stamp, the sound raises hands and a foot out of the weave. The closer to compás, the more light.</p>
-  <p class="en">Sofía Odeh, 2026. The hidden shapes come from my painted studies; the threads, the listening and the code were built with Claude. The microphone and camera run only on your device.</p>
+  <p class="en">Sofía Odeh, 2026. The hidden shapes come from my painted studies; the threads, the listening and the code were built with Claude. The microphone and camera run only on your device. Every streak of four clean compases adds an anonymous card to the jaleo wall: just the shout, the palo and the tempo.</p>
   <div class="row"><button class="go" id="stClose">Cerrar<small>close</small></button></div>
 </section>
 
@@ -681,6 +682,11 @@ function updatePlayhead(){
 function lightClock(i){ const svg=$('clockSvg'); if(litIdx>=0){ const o=svg.querySelector(`circle[data-i="${litIdx}"]`); if(o) o.setAttribute('fill', o.dataset.acc==='1'?'#f3e9d8':'#7d6a5d'); } const c=svg.querySelector(`circle[data-i="${i}"]`); if(c) c.setAttribute('fill','#d9452c'); litIdx=i; }
 function feedback(es,en){ const f=$('fb'); f.textContent=''; f.append(es+' '); const s=document.createElement('small'); s.textContent=en; f.append(s); }
 
+/* ================= jaleo wall: every 4-compás streak adds an anonymous card ================= */
+let lastWall=0;
+function wallSend(){ const U=window.JALEO_WALL_URL; if(!U) return; const now=Date.now(); if(now-lastWall<30000) return; lastWall=now;
+  fetch(U.replace(/\/$/,'')+'/jaleo',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({shout:$('jaleoText').textContent, palo:TP[tr.palo].name, streak:tr.streak, bpm:tr.bpm})})
+    .then(r=>{ if(r.ok) feedback('Tu racha está en el muro.','your streak joined the jaleo wall'); }).catch(()=>{}); }
 /* ================= jaleo cards ================= */
 const JALEOS=['¡Olé!','¡Eso es!','¡Así!','¡Vamos!','¡Toma que toma!','¡Arsa!','¡Bien!'];
 let jaleoTimer=null, lastJaleo=0;
@@ -737,7 +743,7 @@ function trFrame(){
     for(const c of done){ const ts=tr.events.filter(e=>e.cyc===c && e.target); if(ts.some(e=>e.t>=v-0.25)) continue;
       const good=ts.filter(e=>e.hit && Math.abs(e.err)<0.12 && !e.wrongKind).length;
       ts.forEach(e=>{ if(!e.hit){ vital(-0.06); } tr.log.push({num:e.num, hit:e.hit, err:e.hit?e.err:null, wrong:!!e.wrongKind}); });
-      if(ts.length && good===ts.length){ tr.streak++; tr.best=Math.max(tr.best,tr.streak); jaleo(tr.streak%2===1); if(tr.streak%4===0) triggerPattern(); } else if(ts.some(e=>e.hit)) tr.streak=0;
+      if(ts.length && good===ts.length){ tr.streak++; tr.best=Math.max(tr.best,tr.streak); jaleo(tr.streak%2===1); if(tr.streak%4===0){ triggerPattern(); wallSend(); } } else if(ts.some(e=>e.hit)) tr.streak=0;
       compasFeedback(ts, good); adaptTempo(ts.length, good);
       tr.lastScored=Math.max(tr.lastScored,c); stats(); } }
 }
