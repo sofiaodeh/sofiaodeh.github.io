@@ -181,3 +181,20 @@ figcaption { font-size: 0.9rem; color: var(--ink-2); margin-top: 6px; }
   html.needs-mode .site-header, html.needs-mode main, html.needs-mode .site-footer { display: block; }
   body { background: #fff; }
 }
+
+/* ---------- Hero identity: name + detail-view portrait ---------- */
+.hero-id { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; margin-bottom: 0.6em; }
+.hero-id h1 { margin: 0; }
+.detail { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0; }
+.detail img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--ink); padding: 5px; background: var(--paper); display: block; }
+.detail figcaption { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-2); margin: 0; }
+
+/* ---------- Project pages ---------- */
+.meta { font-size: 1rem; color: var(--ink-2); }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin: 8px 0 0; }
+.figs figure img, .body > figure img { width: 100%; display: block; border: 1px solid var(--rule); background: #fff; }
+.outlinks { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.outlinks a { font-size: 1.1rem; }
+.note { font-size: 1rem; border-left: 0; padding: 12px 14px; background: var(--paper-2); }
+.skills { font-size: 1rem; color: var(--ink-2); }
+h2.sub { font-size: 1.5rem; margin-top: 0; }
