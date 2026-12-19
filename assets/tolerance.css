@@ -240,3 +240,14 @@ img.banner { width: 100%; height: auto; max-height: 260px; object-fit: cover; bo
 .about-figs img { max-height: 560px !important; object-fit: cover !important; }
 .margin.margin-bottom { display: flex; flex-direction: column; justify-content: flex-end; }
 @media (max-width: 640px) { .about-figs { grid-template-columns: minmax(0, 1fr) !important; } }
+
+/* "Where did I go?" sits left of the revision table, in the gap where rev I would be */
+.rev-wrap { overflow: visible; }
+th.gap-anchor { position: relative; }
+.redline.gap-note { position: absolute; right: calc(100% + 18px); top: -0.95em; margin: 0; white-space: nowrap; font-size: 1.35rem; }
+.redline.gap-note::before { content: none; }
+.redline.gap-note::after { content: "\00A0\2192"; }
+@media (max-width: 960px) {
+  .redline.gap-note { right: auto; left: 6px; top: -0.85em; font-size: 1.1rem; background: var(--paper); padding: 0 6px; z-index: 1; }
+  .redline.gap-note::after { content: none; }
+}
