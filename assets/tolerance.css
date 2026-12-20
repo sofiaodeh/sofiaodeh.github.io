@@ -251,3 +251,12 @@ th.gap-anchor { position: relative; }
   .redline.gap-note { right: auto; left: 6px; top: -0.85em; font-size: 1.1rem; background: var(--paper); padding: 0 6px; z-index: 1; }
   .redline.gap-note::after { content: none; }
 }
+
+/* ---------- Click-to-enlarge ---------- */
+img.zoomable { cursor: zoom-in; }
+.lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(20, 22, 24, 0.97); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 48px 20px 24px; }
+.lightbox[hidden] { display: none; }
+.lightbox img { max-width: 100%; max-height: calc(100vh - 120px); width: auto; height: auto; object-fit: contain; background: #fff; border: 0; cursor: zoom-out; }
+.lightbox .lb-cap { margin: 0; color: #E9ECE6; font-size: 1rem; text-align: center; }
+.lightbox .lb-close { position: absolute; top: 12px; right: 16px; width: 44px; height: 44px; border: 1px solid #8a9096; border-radius: 22px; background: transparent; color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.lightbox .lb-full { color: #C9D6E8; font: 0.85rem var(--mono); }
